@@ -1,5 +1,5 @@
 # Metabase for Cuanto Ads (deb). Reads the warehouse (db `warehouse`, schema meta_ads) as role warehouse_ro.
-# Edge: Cloudflare tunnel `deb` -> bi.cuantolabs.com -> http://127.0.0.1:4420, behind a Cloudflare Access app (Eliran only).
+# Edge: Cloudflare tunnel `deb` -> meta.cuantolabs.com -> http://127.0.0.1:4420, behind a Cloudflare Access app (Eliran only).
 # Secrets: .env next to this file (mode 600): MB_DB_PASS. Run: docker compose -p metabase-ads up -d
 services:
   metabase-db:
@@ -23,6 +23,7 @@ services:
     image: metabase/metabase:v0.65.7.1
     container_name: metabase-ads
     restart: unless-stopped
+    init: true  # reaps zombies (deb rule 2, 2026-11-28)
     depends_on:
       metabase-db:
         condition: service_healthy
@@ -35,7 +36,7 @@ services:
       MB_DB_USER: metabase
       MB_DB_PASS: ${MB_DB_PASS:?set in .env}
       MB_DB_HOST: metabase-db
-      MB_SITE_URL: https://bi.cuantolabs.com
+      MB_SITE_URL: https://meta.cuantolabs.com
       MB_ANON_TRACKING_ENABLED: "false"
       JAVA_OPTS: -Xmx1536m
     mem_limit: 2g
