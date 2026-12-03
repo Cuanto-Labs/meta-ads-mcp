@@ -18,7 +18,7 @@ for env in prod dev; do
   [[ ${CUANTO_EDGE_FORCE_FAIL:-} == "$env" ]] && fails="$fails $env: forced test failure;"
 done
 if [[ -z $fails ]]; then rm -f "$stamp"; exit 0; fi
-msg="Cuanto Ads Meta service check failed:$fails Check: ssh postiz-aws docker ps (ads-mcp-prod, ads-mcp-dev) and systemctl status cloudflared-ads-mcp."
+msg="Cuanto Ads Meta service check failed:$fails Check: ssh apps-aws docker ps (ads-mcp-prod, ads-mcp-dev) and systemctl status cloudflared-ads-mcp."
 if [[ ${CUANTO_EDGE_DRY:-} == 1 ]]; then echo "$msg"; exit 1; fi
 now=$(date +%s); last=$(cat "$stamp" 2>/dev/null || echo 0)
 [[ $last =~ ^[0-9]+$ ]] || last=0
