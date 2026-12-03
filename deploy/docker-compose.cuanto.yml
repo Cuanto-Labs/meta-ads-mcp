@@ -41,3 +41,10 @@ services:
       SERVER_URL: https://ads-mcp-dev.cuantolabs.com
     ports:
       - "127.0.0.1:4422:3000"
+
+# apps-aws: docker default address pools are full (31 nets); pin a private subnet.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.88.0.0/24
