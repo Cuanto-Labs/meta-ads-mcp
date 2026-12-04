@@ -1,4 +1,4 @@
-# Cuanto runtime (postiz-aws): two isolated containers, loopback only. Env files are written
+# Cuanto runtime (apps-aws): two isolated containers, loopback only. Env files are written
 # from the vault at deploy time (deploy/install.sh) and never committed.
 # docker compose -f docker-compose.cuanto.yml -p ads-mcp up -d
 x-common: &common
@@ -41,3 +41,10 @@ services:
       SERVER_URL: https://ads-mcp-dev.cuantolabs.com
     ports:
       - "127.0.0.1:4422:3000"
+
+# apps-aws: docker default address pools are full (31 nets); pin a private subnet.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.88.0.0/24

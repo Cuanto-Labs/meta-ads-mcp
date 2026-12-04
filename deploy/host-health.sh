@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# postiz-aws, run by ads-mcp-health.timer (root, every 15 min): local /cuanto/health of both containers.
+# apps-aws, run by ads-mcp-health.timer (root, every 15 min): local /cuanto/health of both containers.
 # Alert = fleet ntfy topic, same channel as postiz-guard (NTFY_FLEET_TOPIC from /etc/postiz-guard.env). The
 # WhatsApp line comes from the dev-m6 edge probe (scripts/cuanto/edge-watch.sh), which also covers tunnel + Access.
 # own-svc: ntfy here is our own alert channel.
