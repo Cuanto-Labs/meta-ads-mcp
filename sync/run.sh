@@ -1,6 +1,6 @@
 #!/bin/bash
-# Daily Meta Ads sync, run by systemd timer meta-ads-sync on postiz-aws.
-# Memory-capped so Postiz is never starved (host has ~440 MB free): the scope kills the sync, not Postiz.
+# Daily Meta Ads sync, run by systemd timer meta-ads-sync on apps-aws.
+# Memory-capped so Postiz and the other apps-aws services are never starved: the scope kills the sync, not them.
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 ENV_FILE="${SYNC_ENV_FILE:-$HOME/ads-mcp/sync.env}"
